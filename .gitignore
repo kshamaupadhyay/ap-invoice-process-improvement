@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
+~$*
+data/event_log_*.csv
+data/invoice_outcomes.csv

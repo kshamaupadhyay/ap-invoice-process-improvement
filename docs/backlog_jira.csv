@@ -1,0 +1,11 @@
+Issue Type,Summary,Description,Priority,Labels,Epic Link,Story Points
+Epic,AP invoice automation,Automate invoice capture matching approvals and payment scheduling,High,ap-automation,,
+Story,Capture invoices with OCR and e-invoicing (FR-1),"As an AP clerk I want PDF and e-invoices captured automatically so that I stop keying invoices. AC: header and line fields captured with confidence scores; low-confidence fields go to review.",High,capture,AP invoice automation,8
+Story,Reject duplicate invoices (FR-2),"As the AP manager I want duplicates blocked so that we never pay twice. AC: same vendor + invoice number + amount is rejected with a message.",High,controls,AP invoice automation,3
+Story,Auto-match within tolerance (FR-3),"As an AP clerk I want invoices within min($50 / 2%) of the PO price auto-matched so that I only work on real problems. AC: UAT-01 to UAT-05 pass.",High,matching,AP invoice automation,5
+Story,Route exceptions to buyers with SLA (FR-4),"As a buyer I want exceptions assigned to me with a 2-day SLA so that I can resolve them without email chains. AC: UAT-06 UAT-07 UAT-12 pass; reminder at 1 day.",High,exceptions,AP invoice automation,5
+Story,Approval matrix (FR-5 FR-6),"As the AP manager I want to approve only PO invoices over $10,000 so that I don't re-approve approved purchases. AC: UAT-08 to UAT-11 pass.",High,approvals,AP invoice automation,3
+Story,Payment scheduling rules (FR-7 FR-8),"As the Treasury analyst I want discount invoices paid by day 10 and others near due date. AC: UAT-13 to UAT-16 pass.",High,payments,AP invoice automation,5
+Story,AP performance dashboard (FR-9),"As the Controller I want weekly KPIs (processing time touchless rate exceptions discount capture SLA) so that I can track results.",Medium,reporting,AP invoice automation,5
+Task,Audit trail and segregation of duties review (NFR-1 NFR-2),Confirm logging and role design with internal audit before UAT,High,controls,AP invoice automation,2
+Task,Vendor communication and e-invoicing onboarding,Send vendor letter and FAQ; follow up with top 25 paper vendors,Medium,change-management,AP invoice automation,3

@@ -1,0 +1,5 @@
+root_cause,invoices,avg_cycle_days,share
+"Price variance within $50 / 2% (rounding, freight)",1354,12.811669128508123,0.4125533211456429
+Quantity mismatch vs. receipt,772,12.69300518134715,0.2352224253503961
+Price variance above tolerance,715,13.17902097902098,0.2178549664838513
+Goods receipt not posted,441,12.975056689342404,0.1343692870201097

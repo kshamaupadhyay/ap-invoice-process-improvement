@@ -1,0 +1,54 @@
+digraph G {
+rankdir=LR; newrank=true; nodesep=0.35; ranksep=0.45; fontname="Helvetica";
+label="Future state: invoice to payment"; labelloc=t; fontsize=20;
+node [shape=box, style="rounded,filled", fillcolor=white, fontname="Helvetica", fontsize=11];
+edge [fontname="Helvetica", fontsize=10, color="#404040"];
+subgraph cluster_0 { label="Vendor"; labeljust=l; style=filled; fillcolor="#EDEDED"; color="#BFBFBF"; fontsize=13;
+send [label="Send invoice
+(PDF / e-invoice / EDI)"];
+}
+subgraph cluster_1 { label="AP system"; labeljust=l; style=filled; fillcolor="#E2EFDA"; color="#BFBFBF"; fontsize=13;
+ocr [label="Capture with OCR /
+e-invoice, validate"];
+auto [label="Auto three-way match
+(tolerance $50 / 2%)"];
+route [label="Route by approval
+matrix, send reminders"];
+}
+subgraph cluster_2 { label="AP clerk"; labeljust=l; style=filled; fillcolor="#D9E1F2"; color="#BFBFBF"; fontsize=13;
+fix [label="Fix flagged
+capture errors"];
+code [label="Code non-PO invoice
+to cost center"];
+}
+subgraph cluster_3 { label="Buyer / receiving"; labeljust=l; style=filled; fillcolor="#FFF2CC"; color="#BFBFBF"; fontsize=13;
+exc [label="Resolve exception
+in workflow (2-day SLA)"];
+}
+subgraph cluster_4 { label="AP manager"; labeljust=l; style=filled; fillcolor="#FCE4D6"; color="#BFBFBF"; fontsize=13;
+mgr [label="Approve PO invoices
+over $10,000 only"];
+}
+subgraph cluster_5 { label="Department head"; labeljust=l; style=filled; fillcolor="#EADCF4"; color="#BFBFBF"; fontsize=13;
+dept [label="Approve non-PO
+invoice in workflow"];
+}
+subgraph cluster_6 { label="Treasury"; labeljust=l; style=filled; fillcolor="#DDEBF7"; color="#BFBFBF"; fontsize=13;
+pay [label="Tue / Thu payment runs;
+discounts paid by day 10,
+others near due date"];
+}
+send -> ocr [label="0.3 d avg wait\n100% of invoices"];
+ocr -> fix [label="0.5 d avg wait\n2% of invoices"];
+fix -> auto;
+ocr -> auto;
+auto -> exc [label="2.0 d avg wait\n11% of invoices"];
+exc -> auto;
+auto -> route;
+route -> mgr [label="0.8 d avg wait\n7% of invoices"];
+ocr -> code;
+code -> dept [label="1.5 d avg wait\n15% of invoices"];
+route -> pay [label="held 17.4 d avg by design:\npay near due date, discounts by day 10"];
+mgr -> pay;
+dept -> pay;
+}

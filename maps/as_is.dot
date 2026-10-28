@@ -1,0 +1,48 @@
+digraph G {
+rankdir=LR; newrank=true; nodesep=0.35; ranksep=0.45; fontname="Helvetica";
+label="Current state: invoice to payment  (red = 15%+ of all waiting time)"; labelloc=t; fontsize=20;
+node [shape=box, style="rounded,filled", fillcolor=white, fontname="Helvetica", fontsize=11];
+edge [fontname="Helvetica", fontsize=10, color="#404040"];
+subgraph cluster_0 { label="Vendor"; labeljust=l; style=filled; fillcolor="#EDEDED"; color="#BFBFBF"; fontsize=13;
+send [label="Send invoice
+(paper / PDF email / EDI)"];
+}
+subgraph cluster_1 { label="AP clerk"; labeljust=l; style=filled; fillcolor="#D9E1F2"; color="#BFBFBF"; fontsize=13;
+entry [label="Key invoice
+into ERP"];
+fix [label="Correct entry
+error"];
+match [label="Manual three-way
+match (PO, receipt)"];
+code [label="Code non-PO invoice
+to cost center"];
+}
+subgraph cluster_2 { label="Buyer / receiving"; labeljust=l; style=filled; fillcolor="#FFF2CC"; color="#BFBFBF"; fontsize=13;
+exc [label="Resolve any price,
+qty or receipt gap
+(email back-and-forth)"];
+}
+subgraph cluster_3 { label="AP manager"; labeljust=l; style=filled; fillcolor="#FCE4D6"; color="#BFBFBF"; fontsize=13;
+mgr [label="Approve every
+PO invoice by email"];
+}
+subgraph cluster_4 { label="Department head"; labeljust=l; style=filled; fillcolor="#EADCF4"; color="#BFBFBF"; fontsize=13;
+dept [label="Approve non-PO
+invoice by email"];
+}
+subgraph cluster_5 { label="Treasury"; labeljust=l; style=filled; fillcolor="#DDEBF7"; color="#BFBFBF"; fontsize=13;
+pay [label="Weekly payment run
+(Thursday)"];
+}
+send -> entry [label="1.8 d avg wait\n100% of invoices", color="#C00000", fontcolor="#C00000", penwidth=2];
+entry -> fix [label="1.5 d avg wait\n6% of invoices"];
+fix -> match;
+entry -> match;
+match -> exc [label="5.0 d avg wait\n18% of invoices"];
+exc -> mgr;
+match -> mgr [label="2.5 d avg wait\n85% of invoices", color="#C00000", fontcolor="#C00000", penwidth=2];
+entry -> code;
+code -> dept [label="4.0 d avg wait\n15% of invoices"];
+mgr -> pay [label="3.5 d avg wait\n100% of invoices", color="#C00000", fontcolor="#C00000", penwidth=2];
+dept -> pay;
+}
